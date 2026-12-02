@@ -53,6 +53,8 @@ from auth.scopes import (
     SCRIPT_DEPLOYMENTS_READONLY_SCOPE,
     SCRIPT_PROCESSES_READONLY_SCOPE,
     SCRIPT_METRICS_SCOPE,
+    ANALYTICS_READONLY_SCOPE,
+    ADWORDS_SCOPE,
 )
 
 logger = logging.getLogger(__name__)
@@ -130,6 +132,15 @@ SERVICE_PERMISSION_LEVELS: Dict[str, List[Tuple[str, List[str]]]] = {
                 DRIVE_FILE_SCOPE,
             ],
         ),
+    ],
+    # Both services expose read-only tools only, so every level is the same.
+    "analytics": [
+        ("readonly", [ANALYTICS_READONLY_SCOPE]),
+        ("full", []),
+    ],
+    "ads": [
+        ("readonly", [ADWORDS_SCOPE]),
+        ("full", []),
     ],
 }
 

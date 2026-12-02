@@ -85,6 +85,13 @@ SCRIPT_EXTERNAL_REQUEST_SCOPE = (
 )
 SCRIPT_SCRIPTAPP_SCOPE = "https://www.googleapis.com/auth/script.scriptapp"
 
+# Google Analytics (GA4 Data and Admin APIs) scope
+ANALYTICS_READONLY_SCOPE = "https://www.googleapis.com/auth/analytics.readonly"
+
+# Google Ads API scope. Google offers no read-only variant, so read-only access
+# is enforced by the ads tools only calling search endpoints.
+ADWORDS_SCOPE = "https://www.googleapis.com/auth/adwords"
+
 # Google scope hierarchy: broader scopes that implicitly cover narrower ones.
 # See https://developers.google.com/gmail/api/auth/scopes,
 # https://developers.google.com/drive/api/guides/api-specific-auth, etc.
@@ -194,6 +201,10 @@ SCRIPT_SCOPES = [
     DRIVE_FILE_SCOPE,  # Required for list/delete script projects (uses Drive API)
 ]
 
+ANALYTICS_SCOPES = [ANALYTICS_READONLY_SCOPE]
+
+ADS_SCOPES = [ADWORDS_SCOPE]
+
 # Tool-to-scopes mapping
 TOOL_SCOPES_MAP = {
     "gmail": GMAIL_SCOPES,
@@ -208,6 +219,8 @@ TOOL_SCOPES_MAP = {
     "contacts": CONTACTS_SCOPES,
     "search": CUSTOM_SEARCH_SCOPES,
     "appscript": SCRIPT_SCOPES,
+    "analytics": ANALYTICS_SCOPES,
+    "ads": ADS_SCOPES,
 }
 
 # Tool-to-read-only-scopes mapping
@@ -230,6 +243,8 @@ TOOL_READONLY_SCOPES_MAP = {
         SCRIPT_METRICS_SCOPE,
         DRIVE_READONLY_SCOPE,
     ],
+    "analytics": ANALYTICS_SCOPES,
+    "ads": ADS_SCOPES,
 }
 
 

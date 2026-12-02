@@ -27,6 +27,9 @@ SERVICE_NAME_TO_API: Dict[str, str] = {
     "Google Tasks": "tasks.googleapis.com",
     "Google Chat": "chat.googleapis.com",
     "Google Custom Search": "customsearch.googleapis.com",
+    "Google Analytics Data": "analyticsdata.googleapis.com",
+    "Google Analytics Admin": "analyticsadmin.googleapis.com",
+    "Google Ads": "googleads.googleapis.com",
 }
 
 
@@ -42,6 +45,9 @@ INTERNAL_SERVICE_TO_API: Dict[str, str] = {
     "chat": "chat.googleapis.com",
     "customsearch": "customsearch.googleapis.com",
     "search": "customsearch.googleapis.com",
+    "analyticsdata": "analyticsdata.googleapis.com",
+    "analyticsadmin": "analyticsadmin.googleapis.com",
+    "googleads": "googleads.googleapis.com",
 }
 
 

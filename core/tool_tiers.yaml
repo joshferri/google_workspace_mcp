@@ -180,3 +180,19 @@ appscript:
     - list_script_processes
     - get_script_metrics
   complete: []
+
+analytics:
+  core:
+    - list_analytics_properties
+    - run_analytics_report
+  extended:
+    - get_analytics_metadata
+  complete: []
+
+ads:
+  core:
+    - list_ads_accounts
+    - get_ads_campaign_performance
+    - run_ads_query
+  extended: []
+  complete: []

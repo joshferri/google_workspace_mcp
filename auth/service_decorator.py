@@ -68,6 +68,8 @@ from auth.scopes import (
     SCRIPT_DEPLOYMENTS_READONLY_SCOPE,
     SCRIPT_EXTERNAL_REQUEST_SCOPE,
     SCRIPT_SCRIPTAPP_SCOPE,
+    ANALYTICS_READONLY_SCOPE,
+    ADWORDS_SCOPE,
     has_required_scopes,
 )
 
@@ -558,6 +560,12 @@ SERVICE_CONFIGS = {
     "people": {"service": "people", "version": "v1"},
     "customsearch": {"service": "customsearch", "version": "v1"},
     "script": {"service": "script", "version": "v1"},
+    "analyticsdata": {"service": "analyticsdata", "version": "v1beta"},
+    "analyticsadmin": {"service": "analyticsadmin", "version": "v1beta"},
+    # The Google Ads API has no bundled discovery document. The ads tools call
+    # its REST API directly and only use this small bundled client to obtain
+    # the user's authorized HTTP session (see gads.ads_tools).
+    "googleads": {"service": "oauth2", "version": "v2"},
 }
 
 
@@ -613,6 +621,10 @@ SCOPE_GROUPS = {
     "script_deployments_readonly": SCRIPT_DEPLOYMENTS_READONLY_SCOPE,
     "script_run": SCRIPT_EXTERNAL_REQUEST_SCOPE,
     "script_scriptapp": SCRIPT_SCRIPTAPP_SCOPE,
+    # Analytics scope
+    "analytics_read": ANALYTICS_READONLY_SCOPE,
+    # Google Ads scope
+    "ads": ADWORDS_SCOPE,
 }
 
 
