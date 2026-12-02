@@ -1153,6 +1153,30 @@ async def _resolve_url_attachments(
     return resolved
 
 
+def _normalize_recipients(value: Union[str, List[str], None]) -> Optional[str]:
+    """Return recipients as one comma-separated header value.
+
+    Accepts a list of addresses, or a string that is a JSON-style list such as
+    '["a@x.com", "b@x.com"]' (clients sometimes send lists that way), and
+    joins them with ", ". Plain strings are returned unchanged.
+    """
+    if value is None:
+        return None
+    if isinstance(value, str):
+        stripped = value.strip()
+        if not (stripped.startswith("[") and stripped.endswith("]")):
+            return value
+        try:
+            parsed = json.loads(stripped)
+        except ValueError:
+            parsed = [part.strip().strip("'\"") for part in stripped[1:-1].split(",")]
+        if not isinstance(parsed, list):
+            return value
+        value = parsed
+    addresses = [str(item).strip() for item in value if str(item).strip()]
+    return ", ".join(addresses) or None
+
+
 def _prepare_gmail_message(
     subject: str,
     body: str,
@@ -1216,6 +1240,9 @@ def _prepare_gmail_message(
             message["From"] = from_email
 
     # Add recipients if provided
+    to = _normalize_recipients(to)
+    cc = _normalize_recipients(cc)
+    bcc = _normalize_recipients(bcc)
     if to:
         message["To"] = to
     if cc:
@@ -2281,9 +2308,9 @@ async def send_gmail_message(
     service,
     user_google_email: str,
     to: Annotated[
-        Optional[str],
+        Optional[Union[str, List[str]]],
         Field(
-            description="Recipient email address. Optional when replying with reply_all=True, which derives it from the thread.",
+            description="Recipient email address, several comma-separated, or a list of addresses. Optional when replying with reply_all=True, which derives it from the thread.",
         ),
     ] = None,
     subject: Annotated[
@@ -2317,10 +2344,12 @@ async def send_gmail_message(
         ),
     ] = True,
     cc: Annotated[
-        Optional[str], Field(description="Optional CC email address.")
+        Optional[Union[str, List[str]]],
+        Field(description="Optional CC address(es): one, comma-separated, or a list."),
     ] = None,
     bcc: Annotated[
-        Optional[str], Field(description="Optional BCC email address.")
+        Optional[Union[str, List[str]]],
+        Field(description="Optional BCC address(es): one, comma-separated, or a list."),
     ] = None,
     from_name: Annotated[
         Optional[str],
@@ -2520,6 +2549,10 @@ async def send_gmail_message(
             include_forwarded_attachments=False
         )
     """
+    to = _normalize_recipients(to)
+    cc = _normalize_recipients(cc)
+    bcc = _normalize_recipients(bcc)
+
     # Forwarding reuses the original message's content, so it follows a dedicated
     # path that fetches and quotes the source message.
     if forward_message_id:
@@ -2822,16 +2855,18 @@ async def draft_gmail_message(
         ),
     ] = "plain",
     to: Annotated[
-        Optional[str],
+        Optional[Union[str, List[str]]],
         Field(
-            description="Optional recipient email address.",
+            description="Optional recipient address(es): one, comma-separated, or a list.",
         ),
     ] = None,
     cc: Annotated[
-        Optional[str], Field(description="Optional CC email address.")
+        Optional[Union[str, List[str]]],
+        Field(description="Optional CC address(es): one, comma-separated, or a list."),
     ] = None,
     bcc: Annotated[
-        Optional[str], Field(description="Optional BCC email address.")
+        Optional[Union[str, List[str]]],
+        Field(description="Optional BCC address(es): one, comma-separated, or a list."),
     ] = None,
     from_name: Annotated[
         Optional[str],
@@ -2977,6 +3012,10 @@ async def draft_gmail_message(
             thread_id="thread_123"
         )
     """
+    to = _normalize_recipients(to)
+    cc = _normalize_recipients(cc)
+    bcc = _normalize_recipients(bcc)
+
     logger.info(
         f"[draft_gmail_message] Invoked. Email: '{user_google_email}', subject_len={len(subject) if subject else 0}"
     )
